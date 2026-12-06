@@ -3,9 +3,9 @@
 	
 		if(isset($_GET['pid'])&&isset($_GET['sid'])&&isset($_GET['mid']))
 		{
-			$pid=$_GET['pid'];
-			$sid=$_GET['sid'];
-			$mid=$_GET['mid'];
+			$pid=mysqli_real_escape_string($conn, $_GET['pid']);
+			$sid=mysqli_real_escape_string($conn, $_GET['sid']);
+			$mid=mysqli_real_escape_string($conn, $_GET['mid']);
 			$qry1="SELECT * FROM purchase WHERE p_id='$pid' and sup_id='$sid' and med_id='$mid'";
 			$result = $conn->query($qry1);
 			$row = $result -> fetch_row();

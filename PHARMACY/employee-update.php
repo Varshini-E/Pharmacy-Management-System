@@ -3,7 +3,7 @@
 		
 		if(isset($_GET['id']))
 		{
-			$id=$_GET['id'];
+			$id=mysqli_real_escape_string($conn, $_GET['id']);
 			$qry1="SELECT * FROM employee WHERE e_id='$id'";
 			$result = $conn->query($qry1);
 			$row = $result -> fetch_row();
